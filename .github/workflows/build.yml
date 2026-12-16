@@ -7,7 +7,7 @@ on:
 
 jobs:
   validate_package:
-    runs-on: macos-latest
+    runs-on: macarm-xcode-27
     steps:
     - name: Checkout Project
       uses: actions/checkout@v1
@@ -15,7 +15,7 @@ jobs:
     - name: Validate Package
       run: swift build --sdk "`xcrun --sdk iphonesimulator --show-sdk-path`" --triple arm64-apple-ios13.0-simulator
   build_and_test:
-    runs-on: ${{ matrix.run-config['macos_image'] }}
+    runs-on: ${{ (startsWith(matrix.run-config['macos_image'], 'macos-') || startsWith(matrix.run-config['macos_image'], 'xcode-')) && 'macarm-xcode-27' || matrix.run-config['macos_image'] }}
     strategy:
       matrix:
         run-config:
